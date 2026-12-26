@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% from "_base.html" import brand with context %}
+{% block head %}<link rel="stylesheet" href="/static/dashboard.css">{% endblock %}
+{% block body %}
+<aside class="side">
+  {{ brand("/dashboard") }}
+  <nav aria-label="Dashboard">
+    <a href="/dashboard"{% if active == "leads" %} aria-current="page"{% endif %}>Leads</a>
+    <a href="/dashboard/knowledge"{% if active == "knowledge" %} aria-current="page"{% endif %}>Knowledge</a>
+    {% if try_mode != "off" %}<a href="/try">Try a website</a>{% endif %}
+    <a href="/">Open website</a>
+  </nav>
+  <div class="links" id="links"></div>
+  <button type="button" id="logout">Log out</button>
+</aside>
+{% block main %}{% endblock %}
+<script src="/static/owner.js" defer></script>
+{% block scripts %}{% endblock %}
+{% endblock %}

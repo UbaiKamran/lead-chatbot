@@ -1,0 +1,16 @@
+{% extends "_owner.html" %}
+{% block title %}Knowledge, {{ b.name }}{% endblock %}
+{% block main %}
+<main class="know">
+  <h1>Knowledge</h1>
+  <p>The chatbot answers only from these files. Add one and ask about it straight away in the chat.</p>
+  <div class="drop" id="drop">
+    <div><b>Drop a file here</b><span>PDF, TXT or MD, up to 5 MB</span></div>
+    <button class="btn key" type="button" id="choose">Choose file</button>
+    <input type="file" id="file" accept=".pdf,.txt,.md" hidden>
+  </div>
+  <p class="note" id="note" role="status" hidden></p>
+  <ul class="docs" id="docs"></ul>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/widget.js" defer></script><script src="/static/knowledge.js" defer></script>{% endblock %}

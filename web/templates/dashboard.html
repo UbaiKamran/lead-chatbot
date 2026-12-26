@@ -1,0 +1,15 @@
+{% extends "_owner.html" %}
+{% block title %}Leads, {{ b.name }}{% endblock %}
+{% block main %}
+<main class="leads">
+  <section class="feed" aria-label="Lead list">
+    <header>
+      <div><h1>Leads</h1><span class="live off" id="live">Connecting</span><a class="btn quiet small" href="/api/owner/export.csv" download>Export CSV</a></div>
+      <div class="tabs" id="filters"></div>
+    </header>
+    <div class="rows" id="rows" aria-live="polite"></div>
+  </section>
+  <section class="detail" id="detail" aria-label="Lead details"></section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/dashboard.js" defer></script>{% endblock %}

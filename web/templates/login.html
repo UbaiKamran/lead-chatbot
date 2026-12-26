@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% from "_base.html" import brand, mark with context %}
+{% block title %}Log in, {{ b.name }}{% endblock %}
+{% block body %}
+<div class="login">
+  <main>
+    {{ brand() }}
+    <form id="login">
+      <h1>Owner log in</h1>
+      <label for="password">Password</label>
+      <input class="field" id="password" type="password" autocomplete="current-password" required autofocus>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn key">Log in</button>
+    </form>
+  </main>
+  <aside>{% if b.hero_visual|default("arch") == "arch" %}{{ mark() }}{% endif %}<p>See each lead arrive, scored and summarised, with a reply ready for you to approve.</p></aside>
+</div>
+<script src="/static/login.js" defer></script>
+{% endblock %}

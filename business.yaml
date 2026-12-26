@@ -1,0 +1,64 @@
+# The one file to edit when you rebrand this for a new client.
+# Then replace the files in the knowledge/ folder and restart.
+
+name: Quillmere Dental
+type: dental clinic
+demo: true                 # shows the "Demo business" label and allows reset
+accent: "#14453A"          # main colour: text, headers, visitor messages
+soft: "#B7D6C6"            # large calm areas such as the top of the page
+highlight: "#FF8B5E"       # the one main action on each screen
+currency: USD
+timezone: America/Los_Angeles
+
+contact:
+  phone: "+1 (206) 555-0142"
+  email: hello@quillmere-dental.example
+  address: 214 Harrow Lane, Suite 3
+
+# Phone numbers without a country code are checked against these, in order.
+phone_regions: [US, GB, PK]
+
+assistant:
+  name: Quillmere assistant
+  greeting: Hi, I can answer questions about treatments, prices and opening hours, or help you request a visit.
+  suggestions:
+    - How much is teeth whitening?
+    - Are you open on Saturday?
+    - Do you see new patients?
+  # Extra safety rule added to the AI instructions for this industry.
+  safety: >-
+    Never give medical or dental advice, a diagnosis, or medication or dosage
+    guidance. If someone describes symptoms, say a dentist needs to look at it,
+    share the urgent-visit information from the documents, and offer a visit.
+
+hero_visual: arch          # "arch" is the dental picture, "none" shows a plain card
+
+hero:
+  title: "Ask about your teeth.\nBook when you’re ready."
+  text: Clear prices and same-day urgent visits. Our assistant answers from our own documents, day or night.
+  placeholder: Ask about a treatment, price or opening time
+
+# Shown on the landing page and offered during lead capture.
+# value (high, medium, low) is used by lead scoring.
+# also = other words visitors use for this service.
+services:
+  - {name: Check-up and clean, price: "$120", note: "45 minutes, X-rays included", value: low, also: [check-up, checkup, cleaning, exam]}
+  - {name: Teeth whitening, price: "$340", note: "One 75-minute visit", value: high, also: [whitening, whiten, bleaching]}
+  - {name: White filling, price: "from $160", note: "Per tooth", value: medium, also: [filling, cavity]}
+  - {name: Clear aligners, price: "from $3,200", note: "Payment plan available", value: high, also: [aligner, invisalign]}
+  - {name: Dental implant, price: "from $2,900", note: "Includes the crown", value: high, also: [implant]}
+  - {name: Urgent visit, price: "$95", note: "Same day when you call before noon", value: high, also: [urgent, emergency, toothache, broken tooth]}
+
+hours:
+  - {day: Monday, time: "8:30 am to 6:00 pm"}
+  - {day: Tuesday, time: "8:30 am to 6:00 pm"}
+  - {day: Wednesday, time: "8:30 am to 6:00 pm"}
+  - {day: Thursday, time: "10:00 am to 8:00 pm"}
+  - {day: Friday, time: "8:30 am to 4:00 pm"}
+  - {day: Saturday, time: "9:00 am to 1:00 pm"}
+  - {day: Sunday, time: Closed}
+
+visit_steps:
+  - {title: Ask, text: "Send a question in the chat. You get an answer with the document it came from."}
+  - {title: Leave your details, text: "Share a name, a phone number or email, and a time that suits you."}
+  - {title: Get a reply, text: "Our front desk confirms your time within one working day."}

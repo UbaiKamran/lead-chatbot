@@ -1,0 +1,69 @@
+{% extends "_base.html" %}
+{% from "_base.html" import brand with context %}
+{% block body %}
+<header class="top"><div>
+  {{ brand() }}
+  <nav aria-label="Main">
+    <a href="#prices">Prices</a><a href="#hours">Hours</a><a href="#request">Request a visit</a>
+  </nav>
+  <button class="btn small" data-ask="">Ask a question</button>
+</div></header>
+<main>
+  <section class="calm"><div class="wrap hero">
+    <div>
+      <h1>{{ b.hero.title }}</h1>
+      <p>{{ b.hero.text }}</p>
+      <form class="ask" id="ask">
+        <label class="sr" for="question">Your question</label>
+        <input id="question" maxlength="600" autocomplete="off" placeholder="{{ b.hero.placeholder }}">
+        <button class="btn key">Ask</button>
+      </form>
+      <div class="tries">
+        {% for s in b.assistant.suggestions %}<button type="button" data-ask="{{ s }}">{{ s }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="arch{% if b.hero_visual|default("arch") != "arch" %} plain{% endif %}" id="arch">
+      <svg viewBox="0 0 500 560" role="group" aria-label="Pick a service"></svg>
+      <div class="pick" aria-live="polite"><h2></h2><strong></strong><span></span><button class="btn small">Ask about this</button></div>
+    </div>
+  </div></section>
+  <section class="band white" id="prices"><div class="wrap costs">
+    <div><h2>What it costs</h2><p>The final cost is confirmed in writing before any treatment starts.</p></div>
+    <ul>
+      {% for s in b.services %}
+      <li data-service="{{ s.name }}" data-price="{{ s.price }}" data-note="{{ s.note }}">
+        <div><h3>{{ s.name }}</h3><span>{{ s.note }}</span></div>
+        <strong>{{ s.price }}</strong>
+        <button class="btn quiet small" data-ask="How much is {{ s.name|lower }} and what does it include?" aria-label="Ask about {{ s.name }}">Ask</button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div></section>
+  <section class="band"><div class="wrap pair">
+    <div id="hours">
+      <h2>Opening hours</h2>
+      <dl class="week" data-zone="{{ b.timezone }}">
+        {% for h in b.hours %}<div data-day="{{ h.day }}"><dt>{{ h.day }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}
+      </dl>
+      <p class="place">{{ b.contact.address }}<br>{{ b.contact.phone }}</p>
+    </div>
+    <div id="request">
+      <h2>Request a visit</h2>
+      <ol class="flow">{% for s in b.visit_steps %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}</ol>
+      <button class="btn key" data-lead>Request a visit</button>
+    </div>
+  </div></section>
+  {% if try_mode != "off" %}
+  <section class="band yours"><div class="wrap">
+    <div><h2>Run a business? Try this chat on your own website.</h2><p>Enter your address. The assistant reads a few public pages and starts answering questions about you.</p></div>
+    <form action="/try"><label class="sr" for="site">Your website</label><input class="field" id="site" name="url" placeholder="yourbusiness.com" autocomplete="url" required maxlength="300"><button class="btn key">Read my website</button></form>
+  </div></section>
+  {% endif %}
+</main>
+<footer class="foot"><div class="wrap">
+  {% if b.demo %}<span class="demo">Demo business</span><span>{{ b.name }} is invented to show how this assistant works.</span>{% else %}<span>{{ b.name }}, {{ b.contact.address }}</span>{% endif %}
+  <nav aria-label="Footer"><a href="/dashboard">Owner dashboard</a></nav>
+</div></footer>
+<script src="/widget.js" defer></script>
+<script src="/static/landing.js" defer></script>
+{% endblock %}

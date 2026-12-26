@@ -1,0 +1,17 @@
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
+openai==3.76.1
+chromadb==1.5.9
+pypdf==7.4.2
+python-multipart==0.0.37
+python-dotenv==1.2.5
+PyYAML==6.0.5
+Jinja2==3.1.6
+itsdangerous==2.2.0
+phonenumbers==9.0.46
+beautifulsoup4==4.15.0
+protego==0.7.0
+# Chroma 1.5.9 uses a function that tokenizers 1.0 removed.
+tokenizers==0.23.3
+onnxruntime==1.32.0

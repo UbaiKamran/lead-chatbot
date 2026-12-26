@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% from "_base.html" import brand with context %}
+{% block title %}Try it with your business{% endblock %}
+{% block body_attrs %} class="calm-page"{% endblock %}
+{% block body %}
+<header class="top"><div>{{ brand() }}<nav aria-label="Main"><a href="/">See the clinic demo</a><a href="/dashboard">Owner dashboard</a></nav></div></header>
+<main class="wrap trial">
+  <div>
+    <h1>Try it with your business</h1>
+    <p class="lead">Enter your website. The assistant reads a few public pages, then answers questions about your business.</p>
+    <form id="read">
+      <label class="sr" for="url">Website address</label>
+      <input class="field" id="url" placeholder="yourbusiness.com" autocomplete="url" required maxlength="300">
+      <button class="btn key">Read website</button>
+    </form>
+    <p class="error" role="alert" hidden></p>
+    <ol class="log" aria-live="polite"></ol>
+    <p class="limits">It reads up to 10 pages, follows robots.txt and skips private addresses. What it read is deleted after two hours.</p>
+  </div>
+  <div class="stage" id="stage"><p class="hint"><b>Your chat opens here</b>Most websites are ready in under a minute.</p></div>
+</main>
+<script src="/widget.js" data-manual defer></script>
+<script src="/static/try.js" defer></script>
+{% endblock %}

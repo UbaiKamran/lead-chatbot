@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ b.name }}{% endblock %}</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/static/app.css">
+{% block head %}{% endblock %}
+</head>
+{% macro mark() %}<svg viewBox="0 0 30 30" aria-hidden="true" fill="currentColor"><rect x="1" y="17" width="7" height="9" rx="3"/><rect x="3.2" y="7.6" width="7" height="8" rx="3" transform="rotate(32 6.7 11.6)"/><rect x="11.5" y="3" width="7" height="8" rx="3"/><rect x="19.8" y="7.6" width="7" height="8" rx="3" transform="rotate(-32 23.3 11.6)"/><rect x="22" y="17" width="7" height="9" rx="3"/></svg>{% endmacro %}
+{% macro brand(href="/") %}<a class="brand" href="{{ href }}">{% if b.hero_visual|default("arch") == "arch" %}{{ mark() }}{% else %}<b>{{ b.name[0] }}</b>{% endif %}{{ b.name }}</a>{% endmacro %}
+<body{% block body_attrs %}{% endblock %}>
+{% block body %}{% endblock %}
+</body>
+</html>
