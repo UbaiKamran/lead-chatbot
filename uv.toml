@@ -1,2 +1,0 @@
-# Vercel installs with uv. Chroma lists kubernetes (75 MB) for its hosted version; this app never loads it.
-override-dependencies = ["kubernetes ; sys_platform == 'never'"]
