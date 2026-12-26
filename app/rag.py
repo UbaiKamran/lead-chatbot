@@ -20,7 +20,7 @@ from chromadb.config import Settings as ChromaSettings
 from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
 from . import db
-from .config import DATA, KNOWLEDGE, UPLOADS
+from .config import DATA, KNOWLEDGE, MODEL, UPLOADS
 
 log = logging.getLogger("rag")
 CHUNK = 750
@@ -47,6 +47,8 @@ def _db():
             DATA.mkdir(parents=True, exist_ok=True)
             _chroma = chromadb.PersistentClient(
                 path=str(DATA / "chroma"), settings=ChromaSettings(anonymized_telemetry=False))
+            if (MODEL / "onnx" / "model.onnx").exists():
+                ONNXMiniLM_L6_V2.DOWNLOAD_PATH = MODEL
             _embed = ONNXMiniLM_L6_V2(preferred_providers=["CPUExecutionProvider"])
         return _chroma
 

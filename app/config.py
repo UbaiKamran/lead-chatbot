@@ -22,6 +22,7 @@ DATA = Path(os.getenv("DATA_DIR") or ("/tmp/data" if ON_VERCEL else ROOT / "data
 KNOWLEDGE = Path(os.getenv("KNOWLEDGE_DIR") or ROOT / "knowledge")
 UPLOADS = DATA / "uploads"
 WEB = ROOT / "web"
+MODEL = ROOT / "model"  # search model shipped with the app, made by scripts/fetch_model.py
 
 
 def env(name: str, default: str = "") -> str:
